@@ -4,14 +4,13 @@ import './App.scss';
 
 function App() {
   const [characters, setCharacters] = useState([]);
-
   useEffect(() => {
     const fetchCharacters = async () => {
       try {
         const response = await axios.get('https://rickandmortyapi.com/api/character');
         setCharacters(response.data.results);
       } catch (error) {
-        console.error('Ошибка при загрузке персонажей:', error);
+        console.error('Ошибка при загрузке:', error);
       }
     };
 
@@ -23,14 +22,12 @@ function App() {
     const match = episodeUrl.match(/\/episode\/(\d+)$/);
     return match ? `Episode ${match[1]}` : 'Unknown';
   };
-
   return (
     <div className="app">
       <div className="characters-container">
         {characters.map((character) => {
           const firstEpisode = character.episode[0] || '';
           const episodeDisplay = firstEpisode ? getEpisodeNumber(firstEpisode) : 'Unknown';
-
           return (
             <div key={character.id} className="character-card">
               <img 
