@@ -1,40 +1,40 @@
-
-
-
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
 .app {
-  background:rgb(73, 74, 75);;
+  background:rgba(0, 0, 0, 0.574);;
   min-height: 100vh;
-  padding: 24px 16px;
-  color: #ededed;
+  padding: 50px 16px;
+  color: #ffffff;
 }
 
-.characters-container {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
   gap: 20px;
-  max-width: 1200px;
-  margin: 0 auto;
+  justify-content: center;
 }
 
-.character-card {
-  background:  #3e3737;
-  border-radius: 8px;
-  overflow: hidden;
+.card {
+  background: #150202;
+  border-radius: 9px;
   display: flex;
   transition: transform 0.5s;
 
-  &:hover {
-    transform: translateY(-4px);
-  }
+  width: calc(50% - 20px);
+  max-width: 600px;
 }
 
-.character-image {
-  width: 220px;
+.image {
+  width: 222px;
   height: 100%;
   object-fit: cover;
 }
 
-.character-info {
+.non {
   padding: 16px;
   flex: 1;
   display: flex;
@@ -44,8 +44,8 @@
 
 .character-name {
  font-family: sans-serif;
-  font-size: 30px;
-  margin: 0 0 12px 0;
+  font-size: 24px;
+  margin: 0 0 11px 0;
   font-weight: bold;
 }
 
@@ -55,7 +55,7 @@
   margin: 0 0 16px 0;
   display: flex;
   align-items: center;
-  font-size: 20px;
+  font-size: 17px;
   color: #c4c4c4;
 
   .status-dot {
@@ -66,40 +66,39 @@
     display: inline-block;
   }
 
-  &.alive .status-dot { background-color: #5dbc31; }
-  &.dead .status-dot { background-color: #d62828; }
-  &.unknown .status-dot { background-color: #6c757d; }
+  &.alive .status-dot { background-color: #4ba721; }
+  &.dead .status-dot { background-color: #ed2525; }
+  &.unknown .status-dot { background-color: #878e95; }
 }
 
-.character-details {
-  margin-bottom: 12px;
+.details {
+  margin-bottom: 14px;
 
   &:last-child {
     margin-bottom: 0;
   }
 }
 
-.detail-label {
-  font-size: 13px;
-  color: #aaa;
-  margin: 0 0 4px 0;
+.detail-label-yes {
+  font-size: 10px;
+  color: #f3eaea;
+  margin: 0 0 5px 0;
 }
 
 
 .detail-value {
-  font-size: 15px;
+  font-size: 17px;
   color: #fff;
   margin: 0;
   word-break: break-word;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 777px) {
   .characters-container {
     grid-template-columns: 1fr;
   }
-
   
-  .character-image {
+  .image {
     width: 100%;
     height: 220px;
   }

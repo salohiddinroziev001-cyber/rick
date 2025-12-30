@@ -10,7 +10,7 @@ function App() {
         const response = await axios.get('https://rickandmortyapi.com/api/character');
         setCharacters(response.data.results);
       } catch (error) {
-        console.error('Ошибка при загрузке:', error);
+        console.error('Ошибка', error);
       }
     };
 
@@ -24,32 +24,32 @@ function App() {
   };
   return (
     <div className="app">
-      <div className="characters-container">
+      <div className="container">
         {characters.map((character) => {
           const firstEpisode = character.episode[0] || '';
           const episodeDisplay = firstEpisode ? getEpisodeNumber(firstEpisode) : 'Unknown';
           return (
-            <div key={character.id} className="character-card">
+            <div key={character.id} className="card">
               <img 
                 src={character.image} 
                 alt={character.name} 
-                className="character-image"
+                className="image"
                 onError={(e) => {
                   e.target.src = 'https://rickandmortyapi.com/api/character/avatar/18.jpeg'; 
                 }}
               />
-              <div className="character-info">
-                <h3 className="character-name">{character.name}</h3>
+              <div className="non">
+                <h1 className="character-name">{character.name}</h1>
                 <p className={`character-status ${character.status.toLowerCase()}`}>
                   <span className="status-dot"></span>
                   {character.status} — {character.species}
                 </p>
-                <div className="character-details">
-                  <p className="detail-label">Last known location:</p>
+                <div className="details">
+                  <p className="detail-label-yes">Last known location: </p>
                   <p className="detail-value">{character.location.name}</p>
                 </div>
-                <div className="character-details">
-                  <p className="detail-label">First seen in:</p>
+                <div className="details">
+                  <p className="detail-label-yes">First seen in:</p>
                   <p className="detail-value">{episodeDisplay}</p>
                 </div>
               </div>
